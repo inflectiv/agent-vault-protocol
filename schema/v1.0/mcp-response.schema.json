@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentvaultprotocol.org/schema/v1.0/mcp-response.schema.json",
+  "title": "AVP MCP Response",
+  "description": "Standard response format for MCP tool invocations. Part of AVP v1.0.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["success", "data"],
+      "properties": {
+        "success": { "type": "boolean", "const": true },
+        "data": { "description": "Tool-specific response payload." }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["success", "error", "code"],
+      "properties": {
+        "success": { "type": "boolean", "const": false },
+        "error": { "type": "string", "description": "Human-readable error message." },
+        "code": {
+          "type": "string",
+          "enum": [
+            "KEY_NOT_FOUND",
+            "VAULT_LOCKED",
+            "VAULT_FULL",
+            "BUDGET_EXCEEDED",
+            "RATE_LIMITED",
+            "UNAUTHORIZED",
+            "INVALID_INPUT",
+            "DECRYPTION_FAILED",
+            "INTERNAL_ERROR",
+            "LICENSE_EXPIRED",
+            "ACCESS_LIMIT_REACHED"
+          ],
+          "description": "Machine-readable error code."
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

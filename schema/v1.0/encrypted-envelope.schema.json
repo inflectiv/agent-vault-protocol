@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentvaultprotocol.org/schema/v1.0/encrypted-envelope.schema.json",
+  "title": "AVP Encrypted Envelope",
+  "description": "The encrypted JSON envelope format used for all AVP encrypted files (vault.json, memory.json, bank.encrypted, .avault). Part of AVP v1.0.",
+  "type": "object",
+  "required": ["salt", "iv", "tag", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "salt": {
+      "type": "string",
+      "pattern": "^[0-9a-f]+$",
+      "minLength": 64,
+      "description": "Hex-encoded random salt (MUST be at least 32 bytes / 64 hex chars). Generated per-file via CSPRNG."
+    },
+    "iv": {
+      "type": "string",
+      "pattern": "^[0-9a-f]+$",
+      "minLength": 24,
+      "description": "Hex-encoded initialization vector (MUST be at least 12 bytes, RECOMMENDED 16 bytes)."
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[0-9a-f]+$",
+      "description": "Hex-encoded GCM authentication tag."
+    },
+    "data": {
+      "type": "string",
+      "pattern": "^[0-9a-f]+$",
+      "description": "Hex-encoded ciphertext containing the encrypted JSON payload."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentvaultprotocol.org/schema/v1.0/vault-entry.schema.json",
+  "title": "AVP Vault Entry",
+  "description": "A credential stored in the encrypted vault. Part of the Agent Vault Protocol (AVP) v1.0.",
+  "type": "object",
+  "required": ["key", "value", "addedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The credential name (environment variable name)."
+    },
+    "value": {
+      "type": "string",
+      "description": "The credential value (plaintext when decrypted)."
+    },
+    "addedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the entry was added or last updated."
+    }
+  }
+}

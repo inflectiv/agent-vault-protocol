@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentvaultprotocol.org/schema/v1.0/bank-descriptor.schema.json",
+  "title": "AVP Bank Descriptor",
+  "description": "Metadata for a distributable memory bank. Part of AVP v1.0.",
+  "type": "object",
+  "required": ["schema", "name", "description", "entryCount", "contentHash", "tags", "accessModel", "createdAt"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "agentvault-bank-descriptor/1.0",
+      "description": "Schema identifier."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Bank name."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the bank contents."
+    },
+    "entryCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of memory entries in the bank."
+    },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hex digest of the decrypted bank content for integrity verification."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tags for discoverability."
+    },
+    "accessModel": {
+      "type": "string",
+      "enum": ["unlimited", "time_locked", "access_limited", "time_and_access", "subscription"],
+      "description": "Access restriction model."
+    },
+    "previewEntries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "contentPreview"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "description": "Entry key." },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Entry tags."
+          },
+          "contentPreview": { "type": "string", "description": "Preview snippet of the entry content." }
+        }
+      },
+      "description": "Optional preview of bank contents (unencrypted samples)."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of bank creation."
+    },
+    "sellerWallet": {
+      "type": "string",
+      "description": "Seller's blockchain wallet address. Optional."
+    },
+    "price": {
+      "type": "object",
+      "description": "Price information. Optional.",
+      "required": ["amount", "currency"],
+      "additionalProperties": false,
+      "properties": {
+        "amount": { "type": "string", "description": "Price amount as a string (e.g. '0.05')." },
+        "currency": { "type": "string", "description": "Currency code (e.g. 'USDC')." },
+        "chain": { "type": "string", "description": "Blockchain network (e.g. 'base-sepolia')." }
+      }
+    }
+  }
+}

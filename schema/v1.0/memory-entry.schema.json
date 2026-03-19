@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentvaultprotocol.org/schema/v1.0/memory-entry.schema.json",
+  "title": "AVP Memory Entry",
+  "description": "A single unit of encrypted agent memory with search metadata. Part of AVP v1.0.",
+  "type": "object",
+  "required": ["key", "vaultType", "memoryType", "tags", "keywords", "content", "confidence", "accessCount", "addedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for this memory entry."
+    },
+    "vaultType": {
+      "type": "string",
+      "const": "memory",
+      "description": "MUST be 'memory'."
+    },
+    "memoryType": {
+      "type": "string",
+      "enum": ["knowledge", "query_cache", "operational"],
+      "description": "Category of memory: knowledge (learned facts), query_cache (cached results), operational (runtime state)."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "User-defined classification tags. MAY be empty."
+    },
+    "queryHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hex digest for exact cache lookup. Optional."
+    },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 40,
+      "description": "Auto-extracted and user-provided search tokens. Max 40."
+    },
+    "content": {
+      "type": "string",
+      "description": "The memory content (plaintext when decrypted)."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence score in range [0.0, 1.0]."
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin identifier (e.g., tool name, URL, agent ID). Optional."
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 expiry timestamp. Entries past this time are stale. Optional."
+    },
+    "accessCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of times this entry has been returned in search results."
+    },
+    "addedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of creation or last overwrite."
+    }
+  }
+}

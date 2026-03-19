@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentvaultprotocol.org/schema/v1.0/memory-portable.schema.json",
+  "title": "AVP Memory Portable",
+  "description": "Memory-only portable format (.avault) for sharing agent knowledge. Part of AVP v1.0.",
+  "type": "object",
+  "required": ["schema", "exportedAt", "memories"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "agentvault-memory/1.0",
+      "description": "Schema identifier. MUST be 'agentvault-memory/1.0'."
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the memories were exported."
+    },
+    "memories": {
+      "type": "array",
+      "items": { "$ref": "memory-entry.schema.json" },
+      "description": "Memory entries."
+    }
+  }
+}

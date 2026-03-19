@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentvaultprotocol.org/schema/v1.0/license-descriptor.schema.json",
+  "title": "AVP License Descriptor",
+  "description": "Access terms for a purchased memory bank. Part of AVP v1.0.",
+  "type": "object",
+  "required": ["name", "accessType", "issuedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Bank name this license covers."
+    },
+    "accessType": {
+      "type": "string",
+      "enum": ["unlimited", "time_locked", "access_limited", "time_and_access", "subscription"],
+      "description": "Type of access restriction."
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of license issuance."
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 expiry timestamp. Required for time_locked, time_and_access, and subscription types."
+    },
+    "remainingAccesses": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Remaining access count. Required for access_limited and time_and_access types."
+    },
+    "maxAccesses": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Original access limit."
+    },
+    "subscriptionId": {
+      "type": "string",
+      "description": "External subscription identifier for subscription type."
+    },
+    "buyerWallet": {
+      "type": "string",
+      "description": "Buyer's blockchain wallet address."
+    },
+    "sellerWallet": {
+      "type": "string",
+      "description": "Seller's blockchain wallet address."
+    },
+    "txHash": {
+      "type": "string",
+      "description": "On-chain transaction hash for verification."
+    },
+    "signature": {
+      "type": "string",
+      "description": "Cryptographic signature of the license."
+    }
+  }
+}
